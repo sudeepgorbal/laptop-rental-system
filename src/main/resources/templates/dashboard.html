@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Rentals - Dashboard</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <style>
+        .dashboard-container { max-width: 1000px; margin: 50px auto; padding: 20px; }
+        .dashboard-container h1 { margin-bottom: 20px; }
+        .rentals-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .rentals-table th, .rentals-table td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        .rentals-table th { background-color: #f4f4f4; }
+        .status-active { color: #007bff; font-weight: bold; }
+        .status-returned { color: #28a745; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Welcome Back, <span th:text="${userEmail}">user@example.com</span></h1>
+        
+        <h2>My Rental History</h2>
+        
+        <p th:if="${rentals.isEmpty()}" style="color: #555;">You do not have any active or past rentals.</p>
+
+        <table th:unless="${rentals.isEmpty()}" class="rentals-table">
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Laptop</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Total Cost</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="rental : ${rentals}">
+                    <td th:text="'#BK' + ${rental.id}">#BK101</td>
+                    <td th:text="${rental.laptopName}">Dell XPS 13</td>
+                    <td th:text="${#temporals.format(rental.startDate, 'dd-MMM-yyyy')}">01-Jan-2025</td>
+                    <td th:text="${#temporals.format(rental.endDate, 'dd-MMM-yyyy')}">07-Jan-2025</td>
+                    <td th:text="'₹' + ${#numbers.formatDecimal(rental.totalCost, 0, 'COMMA', 0, 'POINT')}">₹1,500</td>
+                    
+                    <td>
+                        <span th:classappend="${rental.status == 'Active'} ? 'status-active' : 'status-returned'" 
+                              th:text="${rental.status}">Status</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="margin-top: 30px;">
+            <a th:href="@{/browse}" class="back-link">← Browse More Laptops</a>
+        </div>
+    </div>
+</body>
+</html>

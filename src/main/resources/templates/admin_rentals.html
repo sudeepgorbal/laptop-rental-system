@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Rental History</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="stylesheet" th:href="@{/admin_styles.css}">
+    <style>
+        /* Keeping internal styles minimal, as agreed to move to external CSS */
+        .status-active { color: #dc3545; font-weight: bold; }
+        .status-returned { color: #28a745; font-weight: bold; }
+        .status-delivery { color: #ff9800; font-weight: bold; }
+        .status-pending { color: #555; font-weight: bold; }
+        .id-verified { color: #28a745; font-weight: bold; }
+        .id-pending { color: #dc3545; }
+        .btn-verify { background-color: #17a2b8; color: white; padding: 5px 10px; margin-bottom: 5px; } /* Adjusted margin-bottom */
+        .btn-ship { background-color: #007bff; color: white; padding: 5px 10px; margin-top: 5px; }
+        .btn-cancel { background-color: #dc3545; color: white; padding: 5px 10px; margin-bottom: 5px; }
+        /* Note: The full navigation styling should be handled by admin_styles.css later */
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <h1>Admin: All Rental History 📜</h1>
+        
+        <div class="admin-nav">
+            <a th:href="@{/}" style="color: #007bff;">Home</a>
+            <a th:href="@{/browse}">Browse</a>
+            <a th:href="@{/pricing}">Pricing</a>
+            <a th:href="@{/contact}">Contact</a>
+            
+            <span class="admin-tabs">
+                <a th:href="@{/admin/laptops}">Laptop Management</a>
+                <a th:href="@{/admin/rentals}" class="active">Rental History</a>
+            </span>
+            
+            <a th:href="@{/logout}" class="logout-link">Logout</a>
+        </div>
+        
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User/Email</th>
+                    <th>Laptop</th>
+                    <th>Rental Dates</th>
+                    <th>Address</th>
+                    <th>ID Type/Number</th>
+                    <th>ID Verified?</th>
+                    <th>Delivery Status</th>
+                    <th>Total Cost</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="rental : ${rentals}">
+                    <td th:text="'#BK' + ${rental.id}">#BK101</td>
+                    <td>
+                        <span th:text="${rental.customerName}">User Name</span><br>
+                        <small th:text="${rental.userEmail}"></small>
+                    </td>
+                    <td th:text="${rental.laptopName}">Dell XPS 13</td>
+                    <td>
+                        <span th:text="${#temporals.format(rental.startDate, 'dd/MM/yy')}">01/01/25</span> 
+                        - 
+                        <span th:text="${#temporals.format(rental.endDate, 'dd/MM/yy')}">07/01/25</span>
+                    </td>
+                    <td th:text="${rental.customerAddress}">123 Main St, City</td>
+                    <td>
+                        <span th:text="${rental.nationalIdType}">Aadhar</span>: 
+                        <span th:text="${rental.nationalIdNumber}">1234567890</span>
+                    </td>
+                    
+                    <td>
+                        <span th:if="${rental.identityVerified}" class="id-verified">YES</span>
+                        <span th:unless="${rental.identityVerified}" class="id-pending">NO</span>
+                        
+                        <span th:if="${rental.status == 'Active' and !rental.identityVerified}">
+                            <a th:href="@{'/admin/rentals/verify_id/' + ${rental.id}}" 
+                               class="btn-verify btn-action"
+                               style="display: block; margin-top: 5px;">Verify ID</a>
+                            
+                            <a th:href="@{'/admin/rentals/cancel/' + ${rental.id}}" 
+                               class="btn-cancel btn-action"
+                               onclick="return confirm('WARNING: Cancel order and restock laptop due to failed verification?');"
+                               style="display: block; margin-top: 5px;">Reject ID</a>
+                        </span>
+                    </td>
+                    
+                    <td>
+                        <span th:classappend="${rental.deliveryStatus == 'Pending'} ? 'status-pending' : ( ${rental.deliveryStatus == 'Out for Delivery'} ? 'status-delivery' : 'status-returned' )" 
+                              th:text="${rental.deliveryStatus}">Pending</span>
+                              
+                        <a th:if="${rental.deliveryStatus == 'Pending'}"
+                           th:href="@{'/admin/rentals/ship/' + ${rental.id}}"
+                           class="btn-action btn-ship"
+                           style="display: block; margin-top: 5px;">Mark Out</a>
+                    </td>
+                    
+                    <td th:text="'₹' + ${#numbers.formatDecimal(rental.totalCost, 0, 'COMMA', 0, 'POINT')}">₹1,500</td>
+                    
+                    <td>
+                        <span th:if="${rental.status == 'Active'}">
+                            <a th:if="${rental.isIdentityVerified()}"
+                               th:href="@{'/admin/rentals/return/' + ${rental.id}}" 
+                               class="btn-return btn-action"
+                               onclick="return confirm('Confirm returning this device? Stock will be incremented.');">Return</a>
+                            <span th:unless="${rental.isIdentityVerified()}" class="id-pending">Pending Verification</span>
+                        </span>
+                        <span th:unless="${rental.status == 'Active'}" 
+                              th:classappend="${rental.status == 'CANCELED'} ? 'id-pending' : 'status-returned'"
+                              th:text="${rental.status}">Completed</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

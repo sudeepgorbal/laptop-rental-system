@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LapEase</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="navlogo">
+        <a th:href="@{/}" class="logo"><i class="fa-solid fa-laptop"></i> LapEase</a>
+      </div>
+      <nav class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/browse}">Browse Devices</a>
+        <a th:href="@{/pricing}">Pricing</a>
+        <a th:href="@{/contact}">Contact</a>
+        
+        <a th:if="${session.isLoggedIn}" th:href="@{/dashboard}" class="nav-link">Dashboard</a>
+
+        <a th:if="${session.isAdmin}" th:href="@{/admin/laptops}" class="login-btn">Admin</a>
+        <a th:if="${session.isLoggedIn}" th:href="@{/logout}" class="login-btn">Logout</a>
+        <a th:unless="${session.isLoggedIn}" th:href="@{/login}" class="login-btn">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <div class="hero-msg">
+      Rent High-Performance<br>
+      Laptops & Desktops.<br>
+      Anytime. Anywhere.
+    </div>
+    <div class="hero-msg2">
+      Affordable. Reliable. Delivered to Your Doorstep.
+    </div>
+    <a th:href="@{/browse}" class="browse-btn">Browse Devices</a>
+    <a th:href="@{/signup}" class="getstart-btn">Get Started</a>
+  </section>
+
+  <section class="whychoose">
+    <h2>Why Choose Us</h2>
+    <div class="feature-boxes">
+      <div class="box">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+        <h3>Affordable Pricing</h3>
+        <p>Choose flexible rent plans and save money.</p>
+      </div>
+      <div class="box">
+        <i class="fa-solid fa-clock"></i>
+        <h3>Instant Booking</h3>
+        <p>Fast and easy rental process.</p>
+      </div>
+      <div class="box">
+        <i class="fa-solid fa-truck"></i>
+        <h3>Free Delivery</h3>
+        <p>Devices delivered right to your doorstep.</p>
+      </div>
+      <div class="box">
+        <i class="fa-solid fa-headset"></i>
+        <h3>24/7 Support</h3>
+        <p>We’re always here to help you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="top-devices">
+    <h2>Top Devices</h2>
+    <div class="device-container">
+      <div class="device-card">
+        <img th:src="@{/images/dell.png}" alt="Dell Laptop">
+        <h3>Dell</h3>
+        <p>8GB RAM</p>
+        <a th:href="@{/browse}"><button>Rent Now</button></a>
+      </div>
+      <div class="device-card">
+        <img th:src="@{/images/hp.png}" alt="HP Laptop">
+        <h3>HP</h3>
+        <p>16GB RAM</p>
+        <a th:href="@{/browse}"><button>Rent Now</button></a>
+      </div>
+      <div class="device-card">
+        <img th:src="@{/images/mac.png}" alt="MacBook Pro">
+        <h3>MacBook Pro</h3>
+        <p>High Performance Model</p>
+        <a th:href="@{/browse}"><button>Rent Now</button></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps-container">
+      <div class="step">
+        <i class="fa-solid fa-arrow-pointer"></i>
+        <p>Choose Your Device</p>
+      </div>
+      <div class="step">
+        <i class="fa-solid fa-calendar"></i>
+        <p>Select Rental Duration</p>
+      </div>
+      <div class="step">
+        <i class="fa-solid fa-circle-check"></i>
+        <p>Confirm Your Rental</p>
+      </div>
+      <div class="step">
+        <i class="fa-solid fa-truck"></i>
+        <p>Get It Delivered</p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

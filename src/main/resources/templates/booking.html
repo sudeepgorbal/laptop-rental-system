@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+   
+  <meta charset="UTF-8">
+   
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking & Checkout</title>
+   
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+   
+  <link rel="stylesheet" th:href="@{/booking.css}">
+</head>
+
+<body>
+
+    <header>
+      <div class="navbar">
+          <div class="navlogo">
+              <a th:href="@{/}" class="logo">
+                  <i class="fa-solid fa-laptop"></i> LapEase
+                </a>
+            </div>
+          <nav class="nav-links" id="primary-nav">
+              <a th:href="@{/}">Home</a>
+              <a th:href="@{/browse}">Browse Devices</a>
+              <a th:href="@{/pricing}">Pricing</a>
+              <a th:href="@{/contact}">Contact</a>
+             
+              <a th:if="${session.isLoggedIn}" th:href="@{/dashboard}" class="nav-link">Dashboard</a>
+
+              <a th:if="${session.isAdmin}" th:href="@{/admin/laptops}" class="login-btn">Admin</a>
+              <a th:if="${session.isLoggedIn}" th:href="@{/logout}" class="login-btn">Logout</a>
+              <a th:unless="${session.isLoggedIn}" th:href="@{/login}" class="login-btn">Login</a>
+            </nav>
+        </div>
+  </header>
+
+    <main class="booking-page">
+        <h1>Booking & Checkout</h1>
+       
+        <div th:if="${error}" style="text-align: center; color: red; font-weight: bold; margin-bottom: 20px;">
+              <p th:text="${error}">Date Validation Error Message</p>
+          </div>
+
+        <section class="dev-detail">
+            <img th:src="@{'/images/' + ${laptop.imageUrl}}" th:alt="${laptop.name}" width="150">
+            <div>
+                <h2 th:text="${laptop.name}">HP 15s-fq5111TU</h2>
+                <p><strong>Category:</strong> <span th:text="${laptop.category}">Budget / Entry-Level Laptops</span></p>
+                <p><strong>Specs:</strong> <span th:text="${laptop.specs}">Intel i5 12th Gen, 8GB RAM, 512GB SSD,
+            Windows 11</span></p>
+                <p><strong>Daily Rent:</strong> ₹<span id="dailyrent" th:text="${laptop.dailyRentInRupees}">500</span>
+        </p>
+              </div>
+          </section>
+
+            <form id="bookingForm" th:action="@{/booking/confirm}" th:object="${rental}" method="post">
+             
+              <input type="hidden" th:field="*{laptopId}" th:value="${laptop.id}">
+
+              <section class="rental-duration">
+                  <h3>Rental Duration</h3>
+                 
+                  <label for="startdate">Start Date: </label>
+                  <input type="date" id="startdate" th:field="*{startDate}" required>
+
+                  <label for="enddate">End Date: </label>
+                  <input type="date" id="enddate" th:field="*{endDate}" required>
+
+                  <p>Total Days: <span id="totaldays">(Calculated on server)</span></p>
+                </section>
+
+              <section class="rental-cost">
+                  <h3>Total Cost</h3>
+                  <p>₹ <span id="totalcost">(Calculated on server)</span></p>
+                </section>
+             
+              <section class="kyc-info">
+                  <h3>Identity Verification (KYC)</h3>
+                  <p style="color: #6c757d; font-size: 14px; margin-bottom: 15px;">
+                        *Required to ensure genuine transactions and protect our assets.
+                    </p>
+
+                  <label for="idtype">Government ID Type:</label>
+                  <select id="idtype" th:field="*{nationalIdType}" required
+          style="width: 100%; padding: 10px; margin-top: 6px; border-radius: 5px; border: 1px solid #ccc;">
+                        <option value="">-- Select ID Type --</option>
+                        <option value="Aadhar">Aadhar Card</option>
+                        <option value="License">Driver's License</option>
+                        <option value="Passport">Passport</option>
+                    </select>
+                  <br><br>
+
+                  <label for="idnumber">ID Number:</label>
+                  <input type="text" id="idnumber" th:field="*{nationalIdNumber}"
+          placeholder="Enter Government ID Number" required><br><br>
+                </section>
+             
+              <section class="security-deposit">
+                    <h3>Security Deposit</h3>
+                    <p>A refundable security deposit is required:</p>
+                    <p>₹ <span id="deposit-display"
+            th:text="${laptop.dailyRentInRupees * 2} > 500 ? ${laptop.dailyRentInRupees * 2} : 500">1000</span> (Min
+          ₹500 or 2x Daily Rent)</p>
+                   
+                    <input type="hidden" th:field="*{securityDepositAmount}"
+          th:value="${laptop.dailyRentInRupees * 2} > 500 ? ${laptop.dailyRentInRupees * 2} : 500" id="deposit-input">
+                </section>
+
+
+              <section class="user-info">
+                  <h3>Your Details</h3>
+                 
+                  <label for="name">Name:</label>
+                  <input type="text" id="name" th:field="*{customerName}" required><br><br>
+
+                  <label for="email">Email:</label>
+                  <input type="email" id="email" th:field="*{customerEmail}" required><br><br>
+
+                  <label for="phone">Phone:</label>
+                  <input type="tel" id="phone" th:field="*{customerPhone}" required><br><br>
+
+                  <label for="address">Address:</label><br>
+                  <textarea id="address" rows="3" th:field="*{customerAddress}" required></textarea>
+                </section>
+
+      <section class="legal-agreement"
+        style="margin-top: 30px; padding: 15px 20px; background: #f9f9f9; border-radius: 8px;">
+        <h3>Final Agreement</h3>
+        <div style="display: flex; align-items: center;">
+          <input type="checkbox" id="terms_agreed" th:field="*{termsAgreed}" required
+            style="width: auto; margin-right: 10px;">
+          <label for="terms_agreed" style="display: inline; margin-top: 0; font-size: 15px;">
+            I confirm that the ID provided is valid, and I agree to the <a href="#" style="color: #007bff;">Rental Terms
+              & Conditions</a>.
+            I understand that a **physical ID verification will occur upon delivery.**
+          </label>
+        </div>
+      </section>
+
+              <button type="submit" class="bookbtn">Confirm Booking</button>
+         
+    </form>
+          </main>
+
+   
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Use the specific form ID
+      const form = document.getElementById('bookingForm');
+      const startDateInput = document.getElementById('startdate');
+      const endDateInput = document.getElementById('enddate');
+
+      // Selectors for new KYC fields (for validation reference)
+      const idTypeInput = document.getElementById('idtype');
+      const idNumberInput = document.getElementById('idnumber');
+
+      // Attempt to select the error div for feedback
+      const errorDiv = document.querySelector('[th\\:if="${error}"]');
+
+      // Set minimum date to tomorrow (or today, adjusted)
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+
+      const minDate = tomorrow.toISOString().split('T')[0];
+      startDateInput.setAttribute('min', minDate);
+      endDateInput.setAttribute('min', minDate);
+
+      // Clear server-side error message on new input
+      if (errorDiv) {
+        startDateInput.addEventListener('change', () => {
+          errorDiv.style.display = 'none';
+        });
+        endDateInput.addEventListener('change', () => {
+          errorDiv.style.display = 'none';
+        });
+      }
+
+      form.addEventListener('submit', function (event) {
+        const startDate = new Date(startDateInput.value);
+        const endDate = new Date(endDateInput.value);
+
+        // 1. Check if dates are selected
+        if (!startDateInput.value || !endDateInput.value) {
+          alert("Please select both a start date and an end date for your rental.");
+          event.preventDefault();
+          return;
+        }
+
+        // 2. Check if KYC fields are filled
+        if (!idTypeInput.value || !idNumberInput.value) {
+          alert("Please complete the Identity Verification (KYC) section.");
+          event.preventDefault();
+          return;
+        }
+
+        // 3. Check if end date is after or equal to the start date
+        if (endDate < startDate) {
+          alert("The End Date must be the same as or after the Start Date.");
+          event.preventDefault(); // STOP FORM SUBMISSION
+          return;
+        }
+
+        // Note: The terms_agreed checkbox is handled by the native 'required' attribute, 
+        // which triggers a visual browser warning if left unchecked.
+
+        // If validation passes, the form proceeds to the server for final checks.
+      });
+    });
+  </script>
+
+</body>
+
+</html>...update and give full code

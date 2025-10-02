@@ -1,0 +1,119 @@
+/*
+ * Admin Stylesheet for LapEase Rental System
+ * Used by admin_laptops.html, admin_rentals.html, admin_laptop_form.html
+ */
+
+/* General Layout */
+.admin-container {
+    max-width: 1400px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.admin-container h1 {
+    margin-bottom: 20px;
+    font-size: 28px;
+    color: #333;
+    border-bottom: 3px solid #007bff;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* --- Navigation Styles --- */
+.admin-nav { 
+    display: flex; 
+    align-items: center;
+    margin-bottom: 25px; 
+    border-bottom: 1px solid #ddd; 
+    padding-bottom: 10px; 
+    font-size: 16px;
+}
+
+.admin-nav a { 
+    text-decoration: none; 
+    color: #555; 
+    font-weight: 500; 
+    padding: 8px 15px;
+    margin-right: 15px; 
+    transition: color 0.2s;
+}
+
+.admin-nav a:hover:not(.active) {
+    color: #007bff;
+}
+
+/* Separator for Admin Tabs */
+.admin-tabs {
+    border-left: 1px solid #ccc;
+    margin-left: 20px;
+    padding-left: 20px;
+}
+
+/* Active Tab Styling */
+.admin-nav a.active { 
+    color: #007bff; 
+    border-bottom: 2px solid #007bff;
+    font-weight: bold;
+    padding-bottom: 10px;
+}
+
+/* Logout Position */
+.logout-link {
+    margin-left: auto;
+    color: #dc3545 !important;
+    font-weight: bold;
+}
+
+/* --- Table & Action Styles --- */
+.admin-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 20px; 
+    font-size: 0.95em; 
+}
+.admin-table th, .admin-table td { 
+    border: 1px solid #ddd; 
+    padding: 12px; 
+    text-align: left; 
+}
+.admin-table th { 
+    background-color: #f0f0f0; 
+    font-weight: 600;
+}
+
+/* Action Buttons */
+.btn-action { 
+    margin-right: 5px; 
+    padding: 6px 10px; 
+    text-decoration: none; 
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+.btn-edit { 
+    background-color: #28a745; 
+    color: white; 
+}
+.btn-delete { 
+    background-color: #dc3545; 
+    color: white; 
+}
+
+/* Add New Button */
+.btn-add { 
+    background-color: #007bff; 
+    color: white; 
+    padding: 10px 18px; 
+    text-decoration: none; 
+    border-radius: 6px; 
+    display: inline-block; 
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Rental Status Colors */
+.status-active { color: #dc3545; font-weight: bold; }
+.status-returned { color: #28a745; font-weight: bold; }
+.btn-return { background-color: #17a2b8; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; }

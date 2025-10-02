@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing - LapEase</title>
+  <link rel="stylesheet" th:href="@{/pricing.css}">
+</head>
+<body>
+
+  <header>
+  <div class="navbar">
+    <div class="navlogo">
+      <a th:href="@{/}" class="logo">
+        <i class="fa-solid fa-laptop"></i> LapEase
+      </a>
+    </div>
+    <nav class="nav-links" id="primary-nav">
+      <a th:href="@{/}">Home</a>
+      <a th:href="@{/browse}">Browse Devices</a>
+      <a th:href="@{/pricing}">Pricing</a>
+      <a th:href="@{/contact}">Contact</a>
+      
+      <a th:if="${session.isLoggedIn}" th:href="@{/dashboard}" class="nav-link">Dashboard</a>
+
+      <a th:if="${session.isAdmin}" th:href="@{/admin/laptops}" class="login-btn">Admin</a>
+      <a th:if="${session.isLoggedIn}" th:href="@{/logout}" class="login-btn">Logout</a>
+      <a th:unless="${session.isLoggedIn}" th:href="@{/login}" class="login-btn">Login</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="pricing-container">
+    <h1>💰 Rental Pricing</h1>
+    <p class="subtitle">Transparent and affordable pricing for every need.</p>
+
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <h2>💻 Budget Laptops</h2>
+        <p class="price-range">₹450 – ₹550 / day</p>
+        <ul>
+          <li>HP 15s, IdeaPad Slim 3, Inspiron 15</li>
+          <li>Best for students & basic work</li>
+        </ul>
+        <a th:href="@{/browse}"><button>Browse Devices</button></a>
+      </div>
+
+      <div class="pricing-card">
+        <h2>⚡ Mid-Range Laptops</h2>
+        <p class="price-range">₹800 – ₹900 / day</p>
+        <ul>
+          <li>Dell Vostro, IdeaPad Flex 5, Pavilion x360</li>
+          <li>Good for multitasking & productivity</li>
+        </ul>
+        <a th:href="@{/browse}"><button>Browse Devices</button></a>
+      </div>
+
+      <div class="pricing-card">
+        <h2>🚀 High-Performance</h2>
+        <p class="price-range">₹1400 – ₹2000 / day</p>
+        <ul>
+          <li>Dell XPS, MacBook M2, ASUS ROG, MSI GF63</li>
+          <li>Ideal for gaming & heavy workloads</li>
+        </ul>
+        <a th:href="@{/browse}"><button>Browse Devices</button></a>
+      </div>
+
+      <div class="pricing-card">
+        <h2>👜 Ultrabooks</h2>
+        <p class="price-range">₹1500 / day</p>
+        <ul>
+          <li>ThinkPad X1, EliteBook 840, ZenBook 14</li>
+          <li>Lightweight, stylish & powerful</li>
+        </ul>
+        <a th:href="@{/browse}"><button>Browse Devices</button></a>
+      </div>
+
+      <div class="pricing-card">
+        <h2>🍏 MacBooks</h2>
+        <p class="price-range">₹1400 – ₹2500 / day</p>
+        <ul>
+          <li>MacBook Air M1, MacBook Air M2, MacBook Pro 16</li>
+          <li>Perfect for creators & macOS users</li>
+        </ul>
+        <a th:href="@{/browse}"><button>Browse Devices</button></a>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

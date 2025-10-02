@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Devices - LapEase</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" />
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body class="second-page">
+
+    <header class="navbar">
+        <div class="navlogo">
+            <a th:href="@{/}" class="logo"><i class="fa-solid fa-laptop"></i> LapEase</a>
+        </div>
+        <nav class="nav-links">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/browse}" class="active">Browse Devices</a>
+            <a th:href="@{/pricing}">Pricing</a>
+            <a th:href="@{/contact}">Contact</a>
+            
+            <a th:if="${session.isLoggedIn}" th:href="@{/dashboard}" class="nav-link">Dashboard</a>
+
+            <a th:if="${session.isAdmin}" th:href="@{/admin/laptops}" class="login-btn">Admin</a>
+            <a th:if="${session.isLoggedIn}" th:href="@{/logout}" class="login-btn">Logout</a>
+            <a th:unless="${session.isLoggedIn}" th:href="@{/login}" class="login-btn">Login</a>
+        </nav>
+    </header>
+
+    <section class="browse-header">
+        <h2>Choose from a Wide Range of Laptops and Desktops</h2>
+        <p>Find the perfect device for work, gaming, or personal use — available at daily rental rates.</p>
+    </section>
+
+    <main>
+        <section class="device-category">
+            <h3>Available Devices</h3>
+            
+            <div class="browse-device-grid">
+                <article class="browse-device-card" th:each="laptop : ${listLaptops}">
+                    <img th:src="@{'/images/' + ${laptop.imageUrl}}" th:alt="${laptop.name}">
+                    
+                    <h3 th:text="${laptop.name}">Laptop Model Name</h3>
+                    <p th:text="${laptop.specs}">Specs Summary</p>
+                    <p class="price" th:text="'₹' + ${laptop.dailyRentInRupees} + '/day'">₹XXX/day</p>
+                    
+                    <a th:if="${laptop.quantityInStock > 0}" th:href="@{'/booking/' + ${laptop.id}}">
+                        <button>Rent Now</button>
+                    </a>
+                    <span th:unless="${laptop.quantityInStock > 0}" style="color: red; font-weight: bold;">Out of Stock</span>
+
+                </article>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

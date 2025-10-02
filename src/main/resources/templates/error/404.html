@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>404 - Page Not Found</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <style>
+        .error-container { text-align: center; margin-top: 100px; }
+        .error-container h1 { font-size: 80px; color: #dc3545; margin-bottom: 10px; }
+        .error-container h2 { font-size: 24px; margin-bottom: 20px; }
+        .error-container p { color: #6c757d; margin-bottom: 30px; }
+        .back-home { background-color: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <h1>404</h1>
+        <h2>Oops! Page Not Found</h2>
+        <p>We couldn't find the page you were looking for. It might have been moved or deleted.</p>
+        <a th:href="@{/}" class="back-home">Go to Home Page</a>
+    </div>
+</body>
+</html>

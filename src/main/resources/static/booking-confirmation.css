@@ -1,0 +1,77 @@
+/* General page setup */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #f4f4f4, #e9ecef);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Confirmation box */
+.confirmation-container {
+    background: #fff;
+    padding: 35px 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.confirmation-container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Heading */
+.confirmation-container h2 {
+    color: #28a745;
+    margin-bottom: 12px;
+    font-size: 1.6rem;
+}
+
+/* Subtext */
+.confirmation-container p {
+    font-size: 15px;
+    color: #444;
+    margin: 6px 0;
+    line-height: 1.4;
+}
+
+/* Booking details */
+.booking-details {
+    text-align: left;
+    margin-top: 20px;
+    padding: 18px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.booking-details p {
+    margin: 10px 0;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Back button */
+.back-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 24px;
+    background: #007bff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 15px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.back-btn:hover {
+    background: #0056b3;
+    transform: scale(1.05);
+}
